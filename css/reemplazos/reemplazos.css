@@ -1,0 +1,365 @@
+/* FORM REEMPLAZOS */
+.container {
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.progress-container {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 30px;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: -1;
+}
+
+.progress-container::before {
+    content: "";
+    background-color: var(--line-border-empty);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 2.5px;
+    width: 100%;
+    z-index: -1;
+}
+
+.progress {
+    background-color: var(--line-border-fill);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 2.5px;
+    width: 0%;
+    z-index: -1;
+    transition: 0.4s ease;
+}
+
+.circle {
+    background-color: #fff;
+    border-radius: 30%;
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.5px solid var(--line-border-empty);
+    transition: 0.4s ease;
+    z-index: -1;
+}
+
+.circle.active {
+    border-color: var(--line-border-fill);
+    z-index: -1;
+}
+
+.btn {
+    background-color: var(--line-border-fill);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 8px 30px;
+    margin: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:hover {
+    background-color: var(--line-border-fill);
+}
+
+.btn:focus {
+    outline: 0;
+}
+
+.btn:disabled {
+    background-color: var(--line-border-empty);
+    cursor: not-allowed;
+}
+
+.step {
+    display: none;
+}
+
+.step.active {
+    display: block;
+}
+
+.container-form {
+    background-color: #fff;
+    color: #fff;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.34);
+}
+
+.no-class {
+    box-shadow: none;
+    margin-bottom: 0;
+    padding: 0;
+}
+
+.container-form .field {
+    width: 100%;
+    text-align: left;
+}
+
+.container-form .container-text {
+    width: 100%;
+    margin: 1rem;
+    text-align: left;
+}
+
+.container-form .container-end {
+    margin: 2rem;
+}
+
+.container-form .card-title {
+    color: #333;
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 2rem;
+}
+
+.container-form .card-subtitle {
+    color: #859ba8;
+    font-size: 0.8em;
+}
+
+.container-form .field input,
+.container-form .field textarea,
+.container-form .field select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.4rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+    border: 1px solid #c1c1c1;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Ajuste de padding específico para select si quieres mantenerlo diferente */
+.container-form .field select {
+    padding: 0.5rem;
+    color: #555;
+}
+
+/* Evitar redimensionado en textarea */
+.container-form .field textarea {
+    min-height: 6rem;
+    max-height: 12rem;
+    resize: vertical;
+}
+
+/* Focus para input y select */
+.container-form .field input:focus,
+.container-form .field select:focus,
+.container-form .field textarea:focus {
+    border: 1px solid var(--line-border-fill);
+    border-bottom-width: 2px;
+    outline: none;
+}
+
+.container-form .field input:focus::placeholder {
+    color: var(--line-border-fill);
+}
+
+/* Checkbox styles (copiado de tu código) */
+.ui-checkbox {
+    --primary-color: #1677ff;
+    --secondary-color: #fff;
+    --primary-hover-color: #4096ff;
+    /* checkbox */
+    --checkbox-diameter: 20px;
+    --checkbox-border-radius: 5px;
+    --checkbox-border-color: #d9d9d9;
+    --checkbox-border-width: 1px;
+    --checkbox-border-style: solid;
+    /* checkmark */
+    --checkmark-size: 1.2;
+}
+
+.ui-checkbox,
+.ui-checkbox *,
+.ui-checkbox *::before,
+.ui-checkbox *::after {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.container-form .field .ui-checkbox {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    width: var(--checkbox-diameter);
+    height: var(--checkbox-diameter);
+    border-radius: var(--checkbox-border-radius);
+    background: var(--secondary-color);
+    border: var(--checkbox-border-width) var(--checkbox-border-style) var(--line-border-fill);
+    -webkit-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+.container-form .field .ui-checkbox::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    -webkit-box-shadow: 0 0 0 calc(var(--checkbox-diameter) / 2.5) var(--line-border-fill);
+    box-shadow: 0 0 0 calc(var(--checkbox-diameter) / 2.5) var(--line-border-fill);
+    border-radius: inherit;
+    opacity: 0;
+    -webkit-transition: all 0.5s cubic-bezier(0.12, 0.4, 0.29, 1.46);
+    -o-transition: all 0.5s cubic-bezier(0.12, 0.4, 0.29, 1.46);
+    transition: all 0.5s cubic-bezier(0.12, 0.4, 0.29, 1.46);
+}
+
+.container-form .field .ui-checkbox::before {
+    top: 40%;
+    left: 50%;
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 7px;
+    border-right: 2px solid var(--secondary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    -webkit-transform: translate(-50%, -50%) rotate(45deg) scale(0);
+    -ms-transform: translate(-50%, -50%) rotate(45deg) scale(0);
+    transform: translate(-50%, -50%) rotate(45deg) scale(0);
+    opacity: 0;
+    -webkit-transition: all 0.1s cubic-bezier(0.71, -0.46, 0.88, 0.6),
+        opacity 0.1s;
+    -o-transition: all 0.1s cubic-bezier(0.71, -0.46, 0.88, 0.6), opacity 0.1s;
+    transition: all 0.1s cubic-bezier(0.71, -0.46, 0.88, 0.6), opacity 0.1s;
+}
+
+/* Checkbox hover and checked styles */
+.container-form .field .ui-checkbox:hover {
+    border-color: var(--line-border-fill);
+}
+
+.container-form .field .ui-checkbox:checked {
+    background: var(--line-border-fill);
+    border-color: transparent;
+}
+
+.container-form .field .ui-checkbox:checked::before {
+    opacity: 1;
+    -webkit-transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
+    -ms-transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
+    transform: translate(-50%, -50%) rotate(45deg) scale(var(--checkmark-size));
+    -webkit-transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
+    -o-transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
+    transition: all 0.2s cubic-bezier(0.12, 0.4, 0.29, 1.46) 0.1s;
+}
+
+.container-form .field .ui-checkbox:active:not(:checked)::after {
+    -webkit-transition: none;
+    -o-transition: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    transition: none;
+    opacity: 1;
+}
+
+.btn-send {
+    width: 100%;
+    margin: 0.5rem auto 0;
+    padding: 0.6rem 2rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--line-border-fill);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-send:hover {
+    background: var(--line-border-fill-hover, #5a5a5a);
+    transform: translateY(-1px);
+}
+
+.btn-send:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(76, 113, 234, 0.1);
+}
+
+.btn-send:active {
+    transform: scale(0.98);
+}
+
+.custum-file-upload {
+    height: 200px;
+    width: calc(100%);
+    display: flex;
+    flex-direction: column;
+    align-items: space-between;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #c1c1c1;
+    background-color: rgba(255, 255, 255, 1);
+    border-radius: 0.3rem;
+}
+
+.custum-file-upload:hover {
+    border: 1px dashed var(--line-border-fill);
+}
+
+.custum-file-upload .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custum-file-upload .icon svg {
+    height: 80px;
+    fill: rgba(75, 85, 99, 1);
+}
+
+.custum-file-upload .text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custum-file-upload .text span {
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0.5rem;
+    color: rgba(75, 85, 99, 1);
+}
+
+.custum-file-upload input {
+    display: none;
+}
+
+.hidden {
+    display: none;
+}
+
+/* FORM REEMPLAZOS */

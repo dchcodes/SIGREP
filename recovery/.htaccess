@@ -1,0 +1,18 @@
+
+RewriteEngine On
+
+RewriteOptions inherit
+
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-SSL} !on
+RewriteCond %{HTTP_HOST} ^dchcodes\.cl$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.dchcodes\.cl$
+RewriteRule ^/?$ "https\:\/\/dchcodes\.cl\/" [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+Options All -Indexes
+
+Header set X-Frame-Options "SAMEORIGIN"
+
